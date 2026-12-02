@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1240" viewBox="0 0 1500 1240">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="1240" fill="#FFFFFF"/>
+
+  <text x="750" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#0F172A">System Flow Prediksi ArrivalIQ</text>
+
+  <!-- Mulai -->
+  <rect x="540" y="70" width="160" height="50" rx="25" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="620" y="102" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">Mulai</text>
+  <line x1="620" y1="120" x2="620" y2="163" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Input -->
+  <rect x="340" y="165" width="560" height="80" rx="10" fill="#F8FAFC" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="620" y="198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">Input: jarak, moda transportasi, durasi perjalanan,</text>
+  <text x="620" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">kemacetan, jam berangkat, dan jam kuliah</text>
+  <line x1="620" y1="245" x2="620" y2="283" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Validasi -->
+  <rect x="340" y="285" width="560" height="80" rx="10" fill="#F8FAFC" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="620" y="318" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">Validasi input, hitung estimasi tiba dan</text>
+  <text x="620" y="342" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">batas keberangkatan (TimeMarginEngine)</text>
+  <line x1="620" y1="365" x2="620" y2="403" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Anomali -->
+  <rect x="340" y="405" width="560" height="80" rx="10" fill="#F8FAFC" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="620" y="438" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">Cek anomali fisik dan konsistensi jadwal</text>
+  <text x="620" y="462" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">(Plausibility Engine)</text>
+  <line x1="620" y1="485" x2="620" y2="508" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Decision -->
+  <polygon points="620,510 800,580 620,650 440,580" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="620" y="575" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#92400E">Data valid?</text>
+  <text x="620" y="597" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#92400E">+ jadwal konsisten</text>
+
+  <text x="832" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#B91C1C">Tidak</text>
+  <line x1="800" y1="580" x2="878" y2="580" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="634" y="678" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#15803D">Ya</text>
+  <line x1="620" y1="650" x2="620" y2="698" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Invalid branch -->
+  <rect x="880" y="515" width="540" height="130" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="1150" y="555" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#991B1B">Data tidak valid / jadwal tidak konsisten</text>
+  <text x="1150" y="583" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#7F1D1D">is_valid_sample = 0 · tetap disimpan untuk audit</text>
+  <text x="1150" y="608" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#7F1D1D">status keterlambatan tetap dihitung · tidak dipakai Mode 2</text>
+  <path d="M1150,645 V980 H912" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Inferensi -->
+  <rect x="340" y="700" width="560" height="80" rx="10" fill="#F8FAFC" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="620" y="733" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">Inferensi Random Forest — 100 pohon keputusan</text>
+  <text x="620" y="757" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">Mode 1 Baseline Primer / Mode 2 Dynamic Learning</text>
+  <line x1="620" y1="780" x2="620" y2="818" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Status + XAI -->
+  <rect x="340" y="820" width="560" height="80" rx="10" fill="#F8FAFC" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="620" y="853" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">Tentukan status keterlambatan, probabilitas</text>
+  <text x="620" y="877" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">tiap kelas, dan penjelasan (XAI)</text>
+  <line x1="620" y1="900" x2="620" y2="938" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Simpan -->
+  <rect x="340" y="940" width="560" height="80" rx="10" fill="#F8FAFC" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="620" y="973" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">Simpan transaksi ke tb_predictions</text>
+  <text x="620" y="997" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">is_valid_sample = 0 (tidak layak) / 1 (layak)</text>
+  <line x1="620" y1="1020" x2="620" y2="1058" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Tampilkan -->
+  <rect x="340" y="1060" width="560" height="60" rx="10" fill="#F8FAFC" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="620" y="1096" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" fill="#0F172A">Tampilkan halaman hasil dan riwayat transaksi</text>
+  <line x1="620" y1="1120" x2="620" y2="1148" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Selesai -->
+  <rect x="540" y="1150" width="160" height="50" rx="25" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="620" y="1182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">Selesai</text>
+
+  <text x="750" y="1228" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#94A3B8">Sumber: implementasi ArrivalIQ (app/Controllers/ArrivalIQ.php, app/Libraries, app/Models)</text>
+</svg>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="900" fill="#FFFFFF"/>
+
+  <text x="750" y="42" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#0F172A">Arsitektur Sistem ArrivalIQ</text>
+  <text x="750" y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#64748B">Aplikasi prediksi keterlambatan mahasiswa — CodeIgniter 4, Random Forest Ensemble, MariaDB</text>
+
+  <!-- Client -->
+  <rect x="500" y="95" width="500" height="75" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="750" y="127" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">Pengguna — Browser</text>
+  <text x="750" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E40AF">Form input · Hasil prediksi + XAI · Riwayat transaksi</text>
+
+  <line x1="750" y1="170" x2="750" y2="213" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- App layer -->
+  <rect x="80" y="215" width="1340" height="300" rx="14" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.6"/>
+  <text x="100" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0F766E">Lapisan Aplikasi — Apache 2.4 + PHP 8.2 (CodeIgniter 4)</text>
+
+  <rect x="120" y="270" width="560" height="85" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="400" y="306" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Controller: ArrivalIQ.php · Api/ArrivalIQApi.php</text>
+  <text x="400" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155">validasi input · orkestrasi prediksi · simpan transaksi</text>
+
+  <rect x="120" y="390" width="270" height="85" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="255" y="426" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">TimeMarginEngine</text>
+  <text x="255" y="450" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">estimasi tiba · batas berangkat</text>
+
+  <rect x="410" y="390" width="270" height="85" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="545" y="426" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Plausibility Engine</text>
+  <text x="545" y="450" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">anomali fisik · konsistensi jadwal</text>
+
+  <rect x="760" y="270" width="620" height="85" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="1070" y="306" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">RandomForestEngine</text>
+  <text x="1070" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">Mode 1 Baseline Primer · Mode 2 Dynamic Learning · 100 pohon keputusan</text>
+
+  <line x1="255" y1="355" x2="255" y2="388" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="545" y1="355" x2="545" y2="388" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="680" y1="312" x2="758" y2="312" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Controller to DB -->
+  <path d="M120,312 H70 V530 H190 V558" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="212" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">PredictModel: simpan &amp; baca transaksi</text>
+
+  <!-- RF to ML -->
+  <line x1="1070" y1="355" x2="1070" y2="558" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1082" y="480" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">subprocess Python (JSON Base64 via CLI)</text>
+
+  <!-- ML layer -->
+  <rect x="700" y="560" width="720" height="230" rx="14" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="720" y="592" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#6D28D9">Lapisan Inferensi Machine Learning</text>
+
+  <rect x="740" y="620" width="300" height="120" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="890" y="668" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">python_ml/predict.py</text>
+  <text x="890" y="692" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">inferensi 100 pohon keputusan</text>
+  <text x="890" y="714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">(JSON via Base64 / CLI)</text>
+
+  <rect x="1080" y="620" width="300" height="120" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="1230" y="668" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">rf_trees.json</text>
+  <text x="1230" y="692" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">model hasil pelatihan</text>
+  <text x="1230" y="714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">4 kelas frekuensi keterlambatan</text>
+
+  <line x1="1040" y1="680" x2="1078" y2="680" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="720" y="766" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#6D28D9">Fallback: traversal pohon langsung di PHP bila Python tidak tersedia</text>
+
+  <!-- DB layer -->
+  <rect x="80" y="560" width="560" height="230" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="100" y="592" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#B45309">Basis Data — MariaDB 10.4 (db_arrivaliq)</text>
+
+  <rect x="120" y="620" width="480" height="55" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <text x="360" y="653" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A">tb_dataset_primer — 135 sampel latih</text>
+
+  <rect x="120" y="700" width="480" height="55" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <text x="360" y="733" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A">tb_predictions — transaksi + is_valid_sample</text>
+
+  <text x="100" y="766" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#B45309">Mode 2: dataset primer + prediksi valid (is_valid_sample = 1)</text>
+
+  <text x="750" y="880" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#94A3B8">Sumber: implementasi sistem ArrivalIQ (CodeIgniter 4)</text>
+</svg>
