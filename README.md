@@ -126,10 +126,14 @@ arrivaliq_ci4/
 
 ## Instalasi via AI Agent
 
+AI agent (MiniMax Code, Claude Code, Cursor, Antigravity, Codex, Copilot, atau agent lain) bisa
+mengerjakan bagian teknis instalasi sendiri lewat script `install.bat` yang sudah disiapkan:
+
 Satu perintah menjalankan **seluruh** instalasi: cek prasyarat → `composer install` → buat `.env` → nyalakan Apache + MySQL → import database → verifikasi API → buka aplikasi di browser.
 
+Paste teks berikut ini ke AI Agentmu (Windows Only):
 ```bash
-install.bat --ci
+Instalasi ArrivalIQ Clone `https://github.com/15240984-byte/arrivaliq_ci4.git` ke `C:/xampp/htdocs/arrivaliq_ci4`, sebelum menjalankan `install.bat --ci --no-open` bila password root MySQL XAMPP tidak kosong, set dulu sebelum menjalankan: lalu jalankan di folder itu. Laporkan output tiap langkah, dan berhenti saja kalau ada langkah yang gagal — jangan mengubah file lain.
 ```
 
 | Flag | Fungsi |
@@ -140,16 +144,7 @@ install.bat --ci
 
 Aman dijalankan berulang: `vendor/` dan `.env` yang sudah ada dilewati, dan import database otomatis **dilewati** kalau `tb_dataset_primer` sudah terisi — riwayat prediksi tidak hilang. Pakai `--force` hanya bila memang ingin mengimpor ulang.
 
-Bila password root MySQL XAMPP tidak kosong, set dulu sebelum menjalankan:
 
-```bash
-set MYSQL_PWD=passwordanda
-install.bat --ci
-```
-
-Prompt siap pakai untuk agent:
-
-> Instalasi ArrivalIQ di Windows (XAMPP di `C:\xampp`). Clone `https://github.com/15240984-byte/arrivaliq_ci4.git` ke `C:/xampp/htdocs/arrivaliq_ci4`, lalu jalankan `install.bat --ci --no-open` di folder itu. Laporkan output tiap langkah, dan berhenti saja kalau ada langkah yang gagal — jangan mengubah file lain.
 
 ### Menjalankan Cepat (Windows)
 
