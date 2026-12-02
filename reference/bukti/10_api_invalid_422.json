@@ -1,0 +1,13 @@
+{
+    "status": 422,
+    "error": 422,
+    "messages": {
+        "status": "error",
+        "code": 422,
+        "message": "Validasi input gagal.",
+        "errors": {
+            "jam_berangkat": "Field jam_berangkat wajib diisi (format HH:mm, contoh 10:00).",
+            "jarak": "The jarak field must be one of: <2 km,2-5km,5-10 km,>15km."
+        }
+    }
+}

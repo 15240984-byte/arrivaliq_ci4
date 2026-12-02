@@ -1,0 +1,23 @@
+{
+    "status": "success",
+    "code": 200,
+    "message": "ArrivalIQ RESTful API Service is operational.",
+    "meta": {
+        "system_name": "ArrivalIQ Prescriptive Engine API",
+        "api_version": "1.0.0",
+        "framework": "CodeIgniter 4.7.2",
+        "ml_algorithm": "Random Forest Classifier (100 Decision Trees, Gain Ratio)",
+        "ml_runtime_bridge": "Python Subprocess IPC (python_ml/predict.py)",
+        "baseline_accuracy": "78.48% (Altair AI Studio Baseline)",
+        "dominant_feature": "Durasi Perjalanan (Ablation Score: 31.52%)",
+        "primer_dataset_size": 135,
+        "total_predictions": 6,
+        "endpoints": {
+            "POST /api/v1/predict": "Hitung estimasi risiko keterlambatan & rekomendasi preskriptif",
+            "GET  /api/v1/history": "Ambil riwayat transaksi prediksi (tb_predictions)",
+            "GET  /api/v1/history/{id}": "Ambil detail transaksi spesifik berdasarkan ID",
+            "DELETE /api/v1/history/{id}": "Hapus satu record transaksi",
+            "GET  /api/v1/status": "Status dan metadata sistem API"
+        }
+    }
+}

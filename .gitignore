@@ -1,0 +1,55 @@
+# ============================================
+# ArrivalIQ - Git Ignore
+# ============================================
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Composer
+/vendor/
+
+# CodeIgniter writable (runtime)
+/writable/cache/*
+!/writable/cache/index.html
+/writable/debugbar/*
+!/writable/debugbar/index.html
+/writable/logs/*
+!/writable/logs/index.html
+/writable/session/*
+!/writable/session/index.html
+/writable/uploads/*
+!/writable/uploads/index.html
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Artefak model yang dihasilkan ulang oleh train_model.py
+python_ml/model_rf.joblib
+python_ml/model_meta.json
+
+# Log & cache umum
+*.log
+*.tmp
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+# Editor / OS
+.idea/
+.vscode/
+.agents/
+.DS_Store
+Thumbs.db
+
+# Scratch & file sementara
+/scratch/
+*.zip
+reference/bukti/tmp_*
+
+# Dokumen internal (tidak dipublikasikan ke repo)
+reference/Paper/
+reference/AI App/

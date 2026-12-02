@@ -1,0 +1,9 @@
+{
+    "status": 400,
+    "error": 400,
+    "messages": {
+        "status": "error",
+        "code": 400,
+        "message": "Request body kosong. Harap kirimkan payload JSON atau x-www-form-urlencoded."
+    }
+}

@@ -1,0 +1,206 @@
+{
+  "dataset": "Dataset_ArrivalIQ.csv (135 sampel)",
+  "engine": "python_native_rf_100_trees (rf_trees.json)",
+  "note": "In-sample agreement; bukan estimasi generalisasi. Baseline 3-fold CV: 78.48% (Altair AI Studio).",
+  "accuracy_percent": 81.48,
+  "correct": 110,
+  "total": 135,
+  "confusion_matrix_rows_actual_cols_predicted": {
+    "tidak pernah": {
+      "tidak pernah": 32,
+      "1-2 kali": 0,
+      "3-5 kali": 1,
+      "Lebih dari 5 kali": 0
+    },
+    "1-2 kali": {
+      "tidak pernah": 0,
+      "1-2 kali": 21,
+      "3-5 kali": 4,
+      "Lebih dari 5 kali": 1
+    },
+    "3-5 kali": {
+      "tidak pernah": 1,
+      "1-2 kali": 3,
+      "3-5 kali": 32,
+      "Lebih dari 5 kali": 2
+    },
+    "Lebih dari 5 kali": {
+      "tidak pernah": 0,
+      "1-2 kali": 1,
+      "3-5 kali": 12,
+      "Lebih dari 5 kali": 25
+    }
+  },
+  "per_class": {
+    "tidak pernah": {
+      "support": 33,
+      "precision": 96.97,
+      "recall": 96.97,
+      "f1": 96.97
+    },
+    "1-2 kali": {
+      "support": 26,
+      "precision": 84.0,
+      "recall": 80.77,
+      "f1": 82.35
+    },
+    "3-5 kali": {
+      "support": 38,
+      "precision": 65.31,
+      "recall": 84.21,
+      "f1": 73.56
+    },
+    "Lebih dari 5 kali": {
+      "support": 38,
+      "precision": 89.29,
+      "recall": 65.79,
+      "f1": 75.76
+    }
+  },
+  "misclassified_examples": [
+    {
+      "row": 5,
+      "input": {
+        "jarak": ">15km",
+        "transportasi": "Motor",
+        "durasi": "30-45 mnt",
+        "kemacetan": "sering"
+      },
+      "actual": "1-2 kali",
+      "predicted": "3-5 kali",
+      "confidence": 68.0,
+      "probabilities": {
+        "tidak pernah": 0.0,
+        "1-2 kali": 22.0,
+        "3-5 kali": 68.0,
+        "Lebih dari 5 kali": 10.0
+      }
+    },
+    {
+      "row": 7,
+      "input": {
+        "jarak": "2-5km",
+        "transportasi": "Busway",
+        "durasi": "15-30 mnt",
+        "kemacetan": "jarang"
+      },
+      "actual": "3-5 kali",
+      "predicted": "1-2 kali",
+      "confidence": 78.0,
+      "probabilities": {
+        "tidak pernah": 2.0,
+        "1-2 kali": 78.0,
+        "3-5 kali": 17.0,
+        "Lebih dari 5 kali": 3.0
+      }
+    },
+    {
+      "row": 17,
+      "input": {
+        "jarak": "2-5km",
+        "transportasi": "Motor",
+        "durasi": "<15 mnt",
+        "kemacetan": "jarang"
+      },
+      "actual": "3-5 kali",
+      "predicted": "tidak pernah",
+      "confidence": 43.0,
+      "probabilities": {
+        "tidak pernah": 43.0,
+        "1-2 kali": 17.0,
+        "3-5 kali": 40.0,
+        "Lebih dari 5 kali": 0.0
+      }
+    },
+    {
+      "row": 19,
+      "input": {
+        "jarak": ">15km",
+        "transportasi": "Motor",
+        "durasi": "15-30 mnt",
+        "kemacetan": "sering"
+      },
+      "actual": "1-2 kali",
+      "predicted": "3-5 kali",
+      "confidence": 41.0,
+      "probabilities": {
+        "tidak pernah": 14.0,
+        "1-2 kali": 26.0,
+        "3-5 kali": 41.0,
+        "Lebih dari 5 kali": 19.0
+      }
+    },
+    {
+      "row": 26,
+      "input": {
+        "jarak": "2-5km",
+        "transportasi": "Motor",
+        "durasi": "15-30 mnt",
+        "kemacetan": "sering"
+      },
+      "actual": "Lebih dari 5 kali",
+      "predicted": "3-5 kali",
+      "confidence": 54.0,
+      "probabilities": {
+        "tidak pernah": 1.0,
+        "1-2 kali": 3.0,
+        "3-5 kali": 54.0,
+        "Lebih dari 5 kali": 42.0
+      }
+    },
+    {
+      "row": 27,
+      "input": {
+        "jarak": "2-5km",
+        "transportasi": "Mobil",
+        "durasi": "15-30 mnt",
+        "kemacetan": "sering"
+      },
+      "actual": "Lebih dari 5 kali",
+      "predicted": "3-5 kali",
+      "confidence": 62.0,
+      "probabilities": {
+        "tidak pernah": 1.0,
+        "1-2 kali": 1.0,
+        "3-5 kali": 62.0,
+        "Lebih dari 5 kali": 36.0
+      }
+    },
+    {
+      "row": 29,
+      "input": {
+        "jarak": "2-5km",
+        "transportasi": "Busway",
+        "durasi": "15-30 mnt",
+        "kemacetan": "sering"
+      },
+      "actual": "tidak pernah",
+      "predicted": "3-5 kali",
+      "confidence": 39.0,
+      "probabilities": {
+        "tidak pernah": 14.0,
+        "1-2 kali": 12.0,
+        "3-5 kali": 39.0,
+        "Lebih dari 5 kali": 35.0
+      }
+    },
+    {
+      "row": 32,
+      "input": {
+        "jarak": "5-10 km",
+        "transportasi": "Motor",
+        "durasi": "lebih dari 1 jam",
+        "kemacetan": "sangat sering"
+      },
+      "actual": "1-2 kali",
+      "predicted": "Lebih dari 5 kali",
+      "confidence": 61.0,
+      "probabilities": {
+        "tidak pernah": 0.0,
+        "1-2 kali": 20.0,
+        "3-5 kali": 19.0,
+        "Lebih dari 5 kali": 61.0
+      }
+    }
+  ]
+}

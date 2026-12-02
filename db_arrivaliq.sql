@@ -1,0 +1,188 @@
+-- ==========================================================
+-- Database Migration & Seeder Script: db_arrivaliq
+-- Aplikasi ArrivalIQ (CodeIgniter 4 + MySQL XAMPP)
+-- Arsitektur Dual-Data Mode (tb_dataset_primer & tb_predictions)
+-- ==========================================================
+
+CREATE DATABASE IF NOT EXISTS `db_arrivaliq`
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE `db_arrivaliq`;
+
+-- ==========================================================
+-- 1. TABEL: tb_dataset_primer
+-- Menyimpan 135 sampel data kuesioner asli Altair AI Studio (Statis)
+-- ==========================================================
+-- Tabel: tb_dataset_primer (135 sampel kuesioner asli Altair AI Studio - Statis)
+DROP TABLE IF EXISTS `tb_dataset_primer`;
+CREATE TABLE `tb_dataset_primer` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `jarak` VARCHAR(50) NOT NULL,
+  `transportasi` VARCHAR(50) NOT NULL,
+  `durasi` VARCHAR(50) NOT NULL,
+  `kemacetan` VARCHAR(50) NOT NULL,
+  `frekuensi_terlambat` VARCHAR(50) NOT NULL,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `tb_dataset_primer` (`jarak`, `transportasi`, `durasi`, `kemacetan`, `frekuensi_terlambat`) VALUES
+('5-10 km', 'Busway', '30-45 mnt', 'sering', '3-5 kali'),
+('5-10 km', 'Mobil', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali'),
+('2-5km', 'Motor', '<15 mnt', 'jarang', 'tidak pernah'),
+('<2 km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('>15km', 'Motor', '30-45 mnt', 'sering', '1-2 kali'),
+('5-10 km', 'Motor', '30-45 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('2-5km', 'Busway', '15-30 mnt', 'jarang', '3-5 kali'),
+('<2 km', 'Busway', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('<2 km', 'jalan kaki', '<15 mnt', 'jarang', '1-2 kali'),
+('2-5km', 'Motor', '15-30 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('>15km', 'Busway', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali'),
+('>15km', 'Busway', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali'),
+('2-5km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('>15km', 'Busway', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali'),
+('2-5km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('>15km', 'Motor', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('2-5km', 'Motor', '<15 mnt', 'jarang', '3-5 kali'),
+('2-5km', 'Busway', '<15 mnt', 'jarang', '3-5 kali'),
+('>15km', 'Motor', '15-30 mnt', 'sering', '1-2 kali'),
+('>15km', 'Busway', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('5-10 km', 'Mobil', '30-45 mnt', 'sangat sering', '1-2 kali'),
+('5-10 km', 'Motor', '30-45 mnt', 'sering', '3-5 kali'),
+('<2 km', 'jalan kaki', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('2-5km', 'Busway', '15-30 mnt', 'sering', '3-5 kali'),
+('<2 km', 'Mobil', '15-30 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('2-5km', 'Motor', '15-30 mnt', 'sering', 'Lebih dari 5 kali'),
+('2-5km', 'Mobil', '15-30 mnt', 'sering', 'Lebih dari 5 kali'),
+('<2 km', 'jalan kaki', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('2-5km', 'Busway', '15-30 mnt', 'sering', 'tidak pernah'),
+('<2 km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('<2 km', 'jalan kaki', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('5-10 km', 'Motor', 'lebih dari 1 jam', 'sangat sering', '1-2 kali'),
+('2-5km', 'Busway', '15-30 mnt', 'sering', 'Lebih dari 5 kali'),
+('>15km', 'Busway', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('<2 km', 'Motor', '15-30 mnt', 'sering', 'Lebih dari 5 kali'),
+('5-10 km', 'Mobil', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('2-5km', 'Mobil', '15-30 mnt', 'sering', '3-5 kali'),
+('2-5km', 'Busway', '15-30 mnt', 'jarang', '1-2 kali'),
+('2-5km', 'Busway', '30-45 mnt', 'jarang', '3-5 kali'),
+('2-5km', 'Mobil', '15-30 mnt', 'sering', '3-5 kali'),
+('<2 km', 'Motor', '<15 mnt', 'jarang', '1-2 kali'),
+('>15km', 'Busway', 'lebih dari 1 jam', 'sering', 'Lebih dari 5 kali'),
+('5-10 km', 'Busway', '30-45 mnt', 'jarang', '1-2 kali'),
+('2-5km', 'Motor', '15-30 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('<2 km', 'Mobil', '<15 mnt', 'sering', 'Lebih dari 5 kali'),
+('>15km', 'Motor', 'lebih dari 1 jam', 'sering', 'Lebih dari 5 kali'),
+('<2 km', 'Busway', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('2-5km', 'Mobil', '15-30 mnt', 'sering', '3-5 kali'),
+('2-5km', 'Motor', '15-30 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('5-10 km', 'Busway', '30-45 mnt', 'sering', '3-5 kali'),
+('5-10 km', 'Busway', '30-45 mnt', 'jarang', '1-2 kali'),
+('<2 km', 'jalan kaki', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('5-10 km', 'Mobil', '30-45 mnt', 'sering', 'Lebih dari 5 kali'),
+('2-5km', 'Busway', '15-30 mnt', 'jarang', '1-2 kali'),
+('5-10 km', 'Mobil', '30-45 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('>15km', 'Motor', '30-45 mnt', 'sering', '3-5 kali'),
+('5-10 km', 'Busway', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('2-5km', 'Motor', '30-45 mnt', 'sering', '3-5 kali'),
+('5-10 km', 'Motor', '<15 mnt', 'jarang', 'tidak pernah'),
+('5-10 km', 'Mobil', '<15 mnt', 'sering', '1-2 kali'),
+('<2 km', 'jalan kaki', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('5-10 km', 'Busway', '30-45 mnt', 'jarang', '3-5 kali'),
+('2-5km', 'Busway', '30-45 mnt', 'jarang', '1-2 kali'),
+('2-5km', 'Mobil', '30-45 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('5-10 km', 'Motor', '30-45 mnt', 'sering', '1-2 kali'),
+('5-10 km', 'Mobil', '30-45 mnt', 'sangat sering', '1-2 kali'),
+('<2 km', 'jalan kaki', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('2-5km', 'jalan kaki', '30-45 mnt', 'tidak pernah', 'tidak pernah'),
+('>15km', 'jalan kaki', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali'),
+('>15km', 'jalan kaki', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali'),
+('<2 km', 'Busway', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('2-5km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('5-10 km', 'Motor', '15-30 mnt', 'sering', '3-5 kali'),
+('<2 km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('<2 km', 'jalan kaki', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('5-10 km', 'Motor', '30-45 mnt', 'sering', '3-5 kali'),
+('2-5km', 'Busway', '15-30 mnt', 'jarang', '1-2 kali'),
+('>15km', 'jalan kaki', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('>15km', 'Motor', 'lebih dari 1 jam', 'sering', 'Lebih dari 5 kali'),
+('<2 km', 'Motor', '<15 mnt', 'sering', 'tidak pernah'),
+('>15km', 'Mobil', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('2-5km', 'Motor', '15-30 mnt', 'jarang', '1-2 kali'),
+('>15km', 'Motor', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('2-5km', 'jalan kaki', '30-45 mnt', 'tidak pernah', 'tidak pernah'),
+('<2 km', 'Motor', '<15 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('<2 km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('5-10 km', 'Busway', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('5-10 km', 'Busway', '15-30 mnt', 'jarang', '1-2 kali'),
+('5-10 km', 'Motor', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('>15km', 'Motor', '15-30 mnt', 'jarang', 'tidak pernah'),
+('5-10 km', 'jalan kaki', '30-45 mnt', 'sangat sering', '1-2 kali'),
+('2-5km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('5-10 km', 'Mobil', '15-30 mnt', 'sering', '3-5 kali'),
+('5-10 km', 'Motor', '15-30 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('<2 km', 'jalan kaki', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('5-10 km', 'Busway', '15-30 mnt', 'jarang', '1-2 kali'),
+('<2 km', 'Motor', '15-30 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('5-10 km', 'Motor', '15-30 mnt', 'sering', '3-5 kali'),
+('5-10 km', 'Motor', '30-45 mnt', 'sering', '3-5 kali'),
+('2-5km', 'Mobil', '30-45 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('<2 km', 'jalan kaki', '<15 mnt', 'jarang', '1-2 kali'),
+('2-5km', 'Motor', '15-30 mnt', 'sangat sering', '3-5 kali'),
+('5-10 km', 'Busway', '30-45 mnt', 'jarang', '1-2 kali'),
+('5-10 km', 'Busway', '15-30 mnt', 'jarang', '1-2 kali'),
+('>15km', 'Motor', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali'),
+('2-5km', 'Motor', '30-45 mnt', 'sering', '3-5 kali'),
+('2-5km', 'jalan kaki', '30-45 mnt', 'tidak pernah', 'tidak pernah'),
+('5-10 km', 'Busway', 'lebih dari 1 jam', 'sangat sering', '3-5 kali'),
+('<2 km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('>15km', 'Mobil', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali'),
+('2-5km', 'Motor', '30-45 mnt', 'sering', 'Lebih dari 5 kali'),
+('>15km', 'Busway', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali'),
+('5-10 km', 'Mobil', '15-30 mnt', 'sering', '1-2 kali'),
+('<2 km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('5-10 km', 'Motor', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali'),
+('>15km', 'Busway', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('<2 km', 'jalan kaki', '<15 mnt', 'tidak pernah', 'tidak pernah'),
+('5-10 km', 'Motor', '30-45 mnt', 'sering', 'Lebih dari 5 kali'),
+('>15km', 'Busway', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('2-5km', 'Motor', '15-30 mnt', 'sering', '3-5 kali'),
+('5-10 km', 'Motor', '30-45 mnt', 'sering', 'Lebih dari 5 kali'),
+('5-10 km', 'Busway', 'lebih dari 1 jam', 'sering', 'Lebih dari 5 kali'),
+('5-10 km', 'Busway', '15-30 mnt', 'jarang', '1-2 kali'),
+('5-10 km', 'Mobil', '15-30 mnt', 'sering', '3-5 kali'),
+('2-5km', 'Mobil', '15-30 mnt', 'sering', 'Lebih dari 5 kali'),
+('5-10 km', 'Busway', '30-45 mnt', 'jarang', '1-2 kali'),
+('5-10 km', 'Busway', '30-45 mnt', 'jarang', '1-2 kali'),
+('>15km', 'Busway', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali'),
+('2-5km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('>15km', 'Motor', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('5-10 km', 'Motor', '15-30 mnt', 'sangat sering', 'Lebih dari 5 kali'),
+('5-10 km', 'Motor', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('<2 km', 'jalan kaki', '15-30 mnt', 'tidak pernah', 'tidak pernah'),
+('>15km', 'Mobil', 'lebih dari 1 jam', 'sering', '3-5 kali'),
+('>15km', 'Motor', 'lebih dari 1 jam', 'sangat sering', 'Lebih dari 5 kali');
+
+
+-- ==========================================================
+-- 2. TABEL: tb_predictions
+-- Menyimpan seluruh data baru hasil input pengguna di web (Dinamis)
+-- ==========================================================
+DROP TABLE IF EXISTS `tb_predictions`;
+
+CREATE TABLE `tb_predictions` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `jam_berangkat` TIME NOT NULL,
+  `jam_masuk` TIME NOT NULL,
+  `durasi` INT NOT NULL COMMENT 'Durasi perjalanan dalam menit',
+  `jarak` VARCHAR(50) NOT NULL COMMENT 'Kategori jarak tempat tinggal ke kampus',
+  `transportasi` VARCHAR(50) NOT NULL COMMENT 'Moda transportasi yang digunakan',
+  `kemacetan` VARCHAR(50) NOT NULL COMMENT 'Tingkat frekuensi kemacetan',
+  `status_keterlambatan` VARCHAR(100) NOT NULL COMMENT 'Hasil Time-Margin Engine (AMAN / RISIKO TERLAMBAT)',
+  `menit_terlambat` INT DEFAULT 0 COMMENT 'Selisih menit keterlambatan (0 jika tepat waktu)',
+  `mode_engine` VARCHAR(20) DEFAULT 'mode_1' COMMENT 'Mode Engine: mode_1 (Baseline) atau mode_2 (Dynamic Learning)',
+  `is_valid_sample` TINYINT(1) DEFAULT 1 COMMENT '1 = Layak dijadikan sampel Mode 2, 0 = Data anomali/absurd',
+  `anomaly_reason` VARCHAR(255) NULL COMMENT 'Keterangan alasan anomali fisik jika tidak valid',
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE INDEX `idx_predictions_created` ON `tb_predictions` (`created_at` DESC);

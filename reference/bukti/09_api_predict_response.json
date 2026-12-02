@@ -1,0 +1,61 @@
+{
+    "status": "success",
+    "code": 200,
+    "message": "Perhitungan prediksi dan analisis preskriptif berhasil dieksekusi.",
+    "data": {
+        "transaction_id": 6,
+        "created_at": "2026-12-02 08:49:13",
+        "mode_engine": "mode_1",
+        "mode_label": "Mode 1 (Python Subprocess Engine &bull; 100 Trees)",
+        "input_parameters": {
+            "jam_berangkat": "10:00",
+            "jam_masuk": "11:00",
+            "durasi_input": 61,
+            "durasi_digunakan_menit": 61,
+            "durasi_kategori": "lebih dari 1 jam",
+            "is_durasi_estimated": false,
+            "jarak": "5-10 km",
+            "transportasi": "Motor",
+            "kemacetan": "sering"
+        },
+        "time_margin_engine": {
+            "waktu_tiba": "11:01",
+            "jam_masuk_kuliah": "11:00",
+            "selisih_menit": -1,
+            "menit_terlambat": 1,
+            "status_keterlambatan": "RISIKO TERLAMBAT!",
+            "is_late": true,
+            "batas_berangkat_maksimal": "09:59",
+            "rekomendasi_berangkat_aman": "09:49",
+            "preskripsi_tindakan": "Untuk memastikan tiba tepat waktu, batas jam keberangkatan maksimal adalah pukul 09:59. Sangat direkomendasikan berangkat pukul 09:49 (10 menit buffer tambahan) untuk mengantisipasi dinamika kemacetan jalan.",
+            "ringkasan_jadwal": "Anda diprediksi TERLAMBAT 1 menit! Estimasi waktu tiba di kampus adalah pukul 11:01, sedangkan perkuliahan dimulai pukul 11:00."
+        },
+        "random_forest_classification": {
+            "predicted_class": "1-2 kali",
+            "confidence_percent": 100,
+            "total_trees": 100,
+            "probabilities": {
+                "tidak pernah": 0,
+                "1-2 kali": 100,
+                "3-5 kali": 0,
+                "Lebih dari 5 kali": 0
+            },
+            "tree_votes": {
+                "tidak pernah": 0,
+                "1-2 kali": 100,
+                "3-5 kali": 0,
+                "Lebih dari 5 kali": 0
+            },
+            "dominant_feature": "Durasi Perjalanan (31.52% Ablation Contribution)",
+            "runtime_engine": "python_native_rf_100_trees"
+        },
+        "plausibility_validation": {
+            "is_anomaly": false,
+            "is_valid_sample": 1,
+            "severity": "Normal",
+            "anomaly_reason": null,
+            "poisoning_risk": "Nihil",
+            "input_durasi_anomali": null
+        }
+    }
+}
