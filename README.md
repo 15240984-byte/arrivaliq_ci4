@@ -4,6 +4,8 @@ Sistem prediksi frekuensi keterlambatan mahasiswa dan rekomendasi waktu keberang
 
 > Status: prototipe akademik yang berjalan secara **lokal** (XAMPP). URL publik belum tersedia.
 
+> **Bahasa:** [Bahasa Indonesia](README.md) · [English](README.en.md)
+
 ## Fitur Utama
 
 - **Prediksi frekuensi keterlambatan** (4 kelas: tidak pernah, 1-2 kali, 3-5 kali, lebih dari 5 kali) menggunakan Random Forest 100 pohon keputusan.

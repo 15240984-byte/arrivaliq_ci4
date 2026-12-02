@@ -20,18 +20,18 @@ CI_ENVIRONMENT = development
 # APP
 #--------------------------------------------------------------------
 
-app.baseURL = 'http://localhost:8080/'
+app.baseURL = 'http://localhost/arrivaliq_ci4/public/'
 # If you have trouble with `.`, you could also use `_`.
 # app_baseURL = ''
-# app.forceGlobalSecureRequests = false
-# app.CSPEnabled = false
+app.forceGlobalSecureRequests = false
+app.CSPEnabled = false
 
 #--------------------------------------------------------------------
 # DATABASE
 #--------------------------------------------------------------------
 
 database.default.hostname = localhost
-database.default.database = perpustakaan_db
+database.default.database = db_arrivaliq
 database.default.username = root
 database.default.password = 
 database.default.DBDriver = MySQLi
