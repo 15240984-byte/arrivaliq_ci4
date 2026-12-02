@@ -147,7 +147,6 @@ set MYSQL_PWD=passwordanda
 install.bat --ci
 ```
 
-
 Prompt siap pakai untuk agent:
 
 > Instalasi ArrivalIQ di Windows (XAMPP di `C:\xampp`). Clone `https://github.com/15240984-byte/arrivaliq_ci4.git` ke `C:/xampp/htdocs/arrivaliq_ci4`, lalu jalankan `install.bat --ci --no-open` di folder itu. Laporkan output tiap langkah, dan berhenti saja kalau ada langkah yang gagal — jangan mengubah file lain.
