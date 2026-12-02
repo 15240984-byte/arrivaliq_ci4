@@ -52,5 +52,10 @@ Thumbs.db
 reference/bukti/tmp_*
 
 # Dokumen internal (tidak dipublikasikan ke repo)
-reference/Paper/
 reference/AI App/
+
+# Laporan resmi proyek (BAB V = PENGUJIAN DAN EVALUASI) dipublikasikan agar
+# tautan di README section "Pengujian" bisa dibuka.
+# Hanya file laporan yang di-commit; template & artikel jurnal tetap private.
+reference/Paper/*
+!reference/Paper/LAPORAN_ARRIVAL_IQ_v6.docx
