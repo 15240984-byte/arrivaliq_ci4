@@ -1,6 +1,6 @@
 # ArrivalIQ
 
-Sistem prediksi frekuensi keterlambatan mahasiswa dan rekomendasi waktu keberangkatan berbasis **Random Forest Ensemble** dan **RESTful API**. Dibangun dengan CodeIgniter 4, Python, dan MariaDB untuk memenuhi tugas akhir mata kuliah Kecerdasan Buatan, Program Studi Informatika, Universitas Bina Sarana Informatika.
+Sistem prediksi frekuensi keterlambatan mahasiswa dan rekomendasi waktu keberangkatan berbasis **Random Forest Ensemble** dan **RESTful API**. Dibangun dengan CodeIgniter 4, Python, dan MySQL/MariaDB untuk memenuhi tugas akhir mata kuliah Kecerdasan Buatan, Program Studi Informatika, Universitas Bina Sarana Informatika.
 
 > Status: prototipe akademik yang berjalan secara **lokal** (XAMPP). URL publik belum tersedia.
 
@@ -56,7 +56,7 @@ arrivaliq_ci4/
 │   ├── predict.py           # Inference ensemble (100 trees)
 │   ├── train_model.py       # Pipeline pelatihan (scikit-learn)
 │   └── rf_trees.json        # Artefak 100 decision trees
-├── reference/               # Dataset, laporan, dan bukti pengujian
+├── reference/               # Dataset dan bukti pengujian
 ├── db_arrivaliq.sql         # Skema + data primer (135 sampel)
 └── writable/                # Log, cache, session (tidak di-commit)
 ```
@@ -117,7 +117,7 @@ arrivaliq_ci4/
 
 - Klik dua kali **`Buka ArrivalIQ.bat`** untuk menyalakan Apache/MySQL dan membuka aplikasi di browser.
 - Klik dua kali **`Matikan ArrivalIQ.bat`** untuk mematikan server.
-- Launcher mengasumsikan XAMPP terpasang di `C:\xampp`. Jika berbeda, ubah path di dalam file `.bat`.
+- CATATAN: Launcher mengasumsikan XAMPP terpasang di `C:\xampp`. Jika berbeda, ubah path di dalam file `.bat`.
 
 ## Dataset dan Model
 
@@ -134,13 +134,13 @@ arrivaliq_ci4/
 
 Base URL: `http://localhost/arrivaliq_ci4/public/api/v1`
 
-| Method | Endpoint | Fungsi |
-|---|---|---|
-| GET | `/status` | Health check dan metadata model |
-| POST | `/predict` | Prediksi + rekomendasi + simpan transaksi |
-| GET | `/history?limit=20` | Riwayat prediksi |
-| GET | `/history/{id}` | Detail transaksi |
-| DELETE | `/history/{id}` | Hapus transaksi |
+| Method | Endpoint            | Fungsi                                    |
+|--------|---------------------|-------------------------------------------|
+| GET    | `/status`           | Health check dan metadata model           |
+| POST   | `/predict`          | Prediksi + rekomendasi + simpan transaksi |
+| GET    | `/history?limit=20` | Riwayat prediksi                          |
+| GET    | `/history/{id}`     | Detail transaksi                          |
+| DELETE | `/history/{id}`     | Hapus transaksi                           |
 
 ### Contoh Request
 
@@ -175,12 +175,12 @@ curl -X POST http://localhost/arrivaliq_ci4/public/api/v1/predict \
 
 ### Status Code
 
-| Code | Arti |
-|---|---|
-| 200 | Berhasil |
-| 400 | Request body kosong |
-| 404 | ID transaksi tidak ditemukan |
-| 422 | Validasi input gagal |
+| Code | Arti                                                 |
+|------|------------------------------------------------------|
+| 200 | Berhasil                                              |
+| 400 | Request body kosong                                   |
+| 404 | ID transaksi tidak ditemukan                          |
+| 422 | Validasi input gagal                                  |
 | 500 | JSON rusak / format jam tidak valid (belum ditangani) |
 
 ## Pengujian
@@ -203,11 +203,11 @@ curl -X POST http://localhost/arrivaliq_ci4/public/api/v1/predict \
 
 ## Tim
 
-| Nama | Peran |
-|---|---|
-| [Nama Anggota 1] | Backend & API |
-| [Nama Anggota 2] | Machine Learning & Dataset |
-| [Nama Anggota 3] | Frontend, Pengujian & Dokumentasi |
+| Nama                             | Peran                             |
+|----------------------------------|-----------------------------------|
+| Mohammad Haikal Aldirafy Rachman | Backend & API                     |
+| Aril Abdul Fattah                | Machine Learning & Dataset        |
+| Muhammad Abizar Yahya            | Frontend, Pengujian & Dokumentasi |
 
 ## Disclaimer
 
