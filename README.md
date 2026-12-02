@@ -123,6 +123,28 @@ arrivaliq_ci4/
    curl http://localhost/arrivaliq_ci4/public/api/v1/status
    ```
 
+### Instalasi via AI Agent
+
+AI agent (MiniMax Code, Claude Code, Cursor, Copilot, atau agent CLI lain) bisa mengerjakan bagian teknis instalasi sendiri lewat script `install.bat` yang sudah disiapkan:
+
+```bash
+install.bat --ci
+```
+
+Scriptnya aman dijalankan berulang: `vendor/` dan `.env` yang sudah ada **dilewati**, tidak pernah menimpa konfigurasi Anda. Yang dilakukan: cek prasyarat (PHP/Composer/Python) → `composer install` → buat `.env` dari template `env` → tampilkan checklist. Flag `--ci` mengejar jeda 10 detik di akhir supaya tidak menggantung di terminal non-interaktif; tanpa flag itu (klik 2x) jendela tetap terbuka agar ringkasannya bisa dibaca.
+
+Prompt siap pakai untuk agent:
+
+> Instalasi ArrivalIQ: clone `https://github.com/15240984-byte/arrivaliq_ci4.git` ke `C:/xampp/htdocs/arrivaliq_ci4`, jalankan `install.bat --ci`, pastikan `vendor/autoload.php` terbentuk, lalu laporkan hasil tiap langkah. Jangan ubah file lain.
+
+Kalau MySQL sudah menyala, agent juga bisa mengimpor database lewat CLI (tanpa buka phpMyAdmin):
+
+```bash
+mysql -u root -p db_arrivaliq < db_arrivaliq.sql
+```
+
+Yang tetap harus dilakukan manual (butuh GUI): menyalakan Apache + MySQL lewat **`Buka ArrivalIQ.bat`**, lalu membuka `http://localhost/arrivaliq_ci4/public/`.
+
 ### Menjalankan Cepat (Windows)
 
 - Klik dua kali **`Buka ArrivalIQ.bat`** untuk menyalakan Apache/MySQL dan membuka aplikasi di browser.

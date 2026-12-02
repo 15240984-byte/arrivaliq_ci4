@@ -123,6 +123,28 @@ arrivaliq_ci4/
    curl http://localhost/arrivaliq_ci4/public/api/v1/status
    ```
 
+### Installation via AI Agent
+
+An AI agent (MiniMax Code, Claude Code, Cursor, Copilot, or any other CLI agent) can handle the technical part of the installation itself through the prepared `install.bat` script:
+
+```bash
+install.bat --ci
+```
+
+The script is safe to run repeatedly: an existing `vendor/` and `.env` are **skipped**, so your configuration is never overwritten. It checks the prerequisites (PHP/Composer/Python), runs `composer install`, creates `.env` from the `env` template, then prints a checklist. The `--ci` flag skips the 10-second pause at the end so the script never hangs in a non-interactive terminal; without it (double-click) the window stays open so the summary can be read.
+
+Ready-to-paste prompt for an agent:
+
+> Install ArrivalIQ: clone `https://github.com/15240984-byte/arrivaliq_ci4.git` into `C:/xampp/htdocs/arrivaliq_ci4`, run `install.bat --ci`, make sure `vendor/autoload.php` is created, then report the result of every step. Do not modify any other file.
+
+If MySQL is already running, the agent can also import the database via CLI (no need for phpMyAdmin):
+
+```bash
+mysql -u root -p db_arrivaliq < db_arrivaliq.sql
+```
+
+What still has to be done manually (it needs the GUI): start Apache + MySQL via **`Buka ArrivalIQ.bat`**, then open `http://localhost/arrivaliq_ci4/public/`.
+
 ### Quick Start (Windows)
 
 - Double-click **`Buka ArrivalIQ.bat`** to start Apache/MySQL and open the application in your browser.
