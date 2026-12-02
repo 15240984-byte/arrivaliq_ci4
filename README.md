@@ -131,10 +131,14 @@ mengerjakan bagian teknis instalasi sendiri lewat script `install.bat` yang suda
 
 Satu perintah menjalankan **seluruh** instalasi: cek prasyarat → `composer install` → buat `.env` → nyalakan Apache + MySQL → import database → verifikasi API → buka aplikasi di browser.
 
+
+
 Paste teks berikut ini ke AI Agentmu (Windows Only):
 ```bash
 Instalasi ArrivalIQ Clone `https://github.com/15240984-byte/arrivaliq_ci4.git` ke `C:/xampp/htdocs/arrivaliq_ci4`, sebelum menjalankan `install.bat --ci --no-open` bila password root MySQL XAMPP tidak kosong, set dulu sebelum menjalankan: lalu jalankan di folder itu. Laporkan output tiap langkah, dan berhenti saja kalau ada langkah yang gagal — jangan mengubah file lain.
 ```
+
+
 
 | Flag | Fungsi |
 |---|---|
