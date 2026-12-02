@@ -123,7 +123,7 @@ arrivaliq_ci4/
    curl http://localhost/arrivaliq_ci4/public/api/v1/status
    ```
 
-### Instalasi via AI Agent
+## Instalasi via AI Agent
 
 AI agent (MiniMax Code, Claude Code, Cursor, Copilot, atau agent CLI lain) bisa mengerjakan bagian teknis instalasi sendiri lewat script `install.bat` yang sudah disiapkan:
 
