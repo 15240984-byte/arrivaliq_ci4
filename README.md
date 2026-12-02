@@ -61,6 +61,7 @@ arrivaliq_ci4/
 │   └── rf_trees.json        # Artefak 100 decision trees
 ├── reference/               # Dataset dan bukti pengujian
 ├── db_arrivaliq.sql         # Skema + data primer (135 sampel)
+├── install.bat              # Instalasi otomatis (satu perintah, jalankan semua)
 └── writable/                # Log, cache, session (tidak di-commit)
 ```
 
@@ -125,16 +126,31 @@ arrivaliq_ci4/
 
 ## Instalasi via AI Agent
 
-AI agent (MiniMax Code, Claude Code, Cursor, Copilot, atau agent CLI lain) bisa mengerjakan bagian teknis instalasi sendiri lewat script `install.bat` yang sudah disiapkan:
+Satu perintah menjalankan **seluruh** instalasi: cek prasyarat → `composer install` → buat `.env` → nyalakan Apache + MySQL → import database → verifikasi API → buka aplikasi di browser.
 
 ```bash
-Instalasi ArrivalIQ: clone `https://github.com/15240984-byte/arrivaliq_ci4.git` ke `C:/xampp/htdocs/arrivaliq_ci4`, jalankan `install.bat --ci`, pastikan `vendor/autoload.php` terbentuk, lalu laporkan hasil tiap langkah. Jangan ubah file lain.
-
+install.bat --ci
 ```
 
-Scriptnya aman dijalankan berulang: `vendor/` dan `.env` yang sudah ada **dilewati**, tidak pernah menimpa konfigurasi Anda. Yang dilakukan: cek prasyarat (PHP/Composer/Python) → `composer install` → buat `.env` dari template `env` → tampilkan checklist. Flag `--ci` mengejar jeda 10 detik di akhir supaya tidak menggantung di terminal non-interaktif; tanpa flag itu (klik 2x) jendela tetap terbuka agar ringkasannya bisa dibaca.
+| Flag | Fungsi |
+|---|---|
+| `--ci` | Tanpa jeda 10 detik di akhir, aman untuk agent non-interaktif |
+| `--no-open` | Tidak membuka browser di akhir |
+| `--force` | Import ulang database (mengosongkan riwayat prediksi `tb_predictions`) |
+
+Aman dijalankan berulang: `vendor/` dan `.env` yang sudah ada dilewati, dan import database otomatis **dilewati** kalau `tb_dataset_primer` sudah terisi — riwayat prediksi tidak hilang. Pakai `--force` hanya bila memang ingin mengimpor ulang.
+
+Bila password root MySQL XAMPP tidak kosong, set dulu sebelum menjalankan:
+
+```bash
+set MYSQL_PWD=passwordanda
+install.bat --ci
+```
 
 
+Prompt siap pakai untuk agent:
+
+> Instalasi ArrivalIQ di Windows (XAMPP di `C:\xampp`). Clone `https://github.com/15240984-byte/arrivaliq_ci4.git` ke `C:/xampp/htdocs/arrivaliq_ci4`, lalu jalankan `install.bat --ci --no-open` di folder itu. Laporkan output tiap langkah, dan berhenti saja kalau ada langkah yang gagal — jangan mengubah file lain.
 
 ### Menjalankan Cepat (Windows)
 

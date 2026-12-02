@@ -61,6 +61,7 @@ arrivaliq_ci4/
 │   └── rf_trees.json        # 100 decision tree artefacts
 ├── reference/               # Dataset and testing evidence
 ├── db_arrivaliq.sql         # Schema + primary data (135 samples)
+├── install.bat              # Automatic installation (one command, runs everything)
 └── writable/                # Logs, cache, session (not committed)
 ```
 
@@ -123,27 +124,32 @@ arrivaliq_ci4/
    curl http://localhost/arrivaliq_ci4/public/api/v1/status
    ```
 
-### Installation via AI Agent
+## Installation via AI Agent
 
-An AI agent (MiniMax Code, Claude Code, Cursor, Copilot, or any other CLI agent) can handle the technical part of the installation itself through the prepared `install.bat` script:
+A single command runs the **entire** installation: check prerequisites → `composer install` → create `.env` → start Apache + MySQL → import the database → verify the API → open the application in the browser.
 
 ```bash
 install.bat --ci
 ```
 
-The script is safe to run repeatedly: an existing `vendor/` and `.env` are **skipped**, so your configuration is never overwritten. It checks the prerequisites (PHP/Composer/Python), runs `composer install`, creates `.env` from the `env` template, then prints a checklist. The `--ci` flag skips the 10-second pause at the end so the script never hangs in a non-interactive terminal; without it (double-click) the window stays open so the summary can be read.
+| Flag | Purpose |
+|---|---|
+| `--ci` | No 10-second pause at the end, safe for a non-interactive agent |
+| `--no-open` | Do not open the browser at the end |
+| `--force` | Re-import the database (clears the prediction history in `tb_predictions`) |
+
+Safe to run repeatedly: an existing `vendor/` and `.env` are skipped, and the database import is automatically **skipped** when `tb_dataset_primer` already holds data — so the prediction history is never lost. Use `--force` only when you really do want to re-import.
+
+If the XAMPP MySQL root account has a password, set it before running:
+
+```bash
+set MYSQL_PWD=yourpassword
+install.bat --ci
+```
 
 Ready-to-paste prompt for an agent:
 
-> Install ArrivalIQ: clone `https://github.com/15240984-byte/arrivaliq_ci4.git` into `C:/xampp/htdocs/arrivaliq_ci4`, run `install.bat --ci`, make sure `vendor/autoload.php` is created, then report the result of every step. Do not modify any other file.
-
-If MySQL is already running, the agent can also import the database via CLI (no need for phpMyAdmin):
-
-```bash
-mysql -u root -p db_arrivaliq < db_arrivaliq.sql
-```
-
-What still has to be done manually (it needs the GUI): start Apache + MySQL via **`Buka ArrivalIQ.bat`**, then open `http://localhost/arrivaliq_ci4/public/`.
+> Install ArrivalIQ on Windows (XAMPP in `C:\xampp`). Clone `https://github.com/15240984-byte/arrivaliq_ci4.git` into `C:/xampp/htdocs/arrivaliq_ci4`, then run `install.bat --ci --no-open` in that folder. Report the output of every step, and stop as soon as a step fails — do not modify any other file.
 
 ### Quick Start (Windows)
 
